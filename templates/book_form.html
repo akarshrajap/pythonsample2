@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if mode == 'create' %}Create Book{% else %}Edit Book{% endif %}</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %} 
+
+
+<form method="post" class="form-card">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ book.title if book else '' }}" required>
+
+    <label for="author">Author</label>
+    <input type="text" id="author" name="author" value="{{ book.author if book else '' }}" required>
+
+    <div class="actions-row">
+        <button class="button" type="submit">
+            {% if mode == 'create' %}Save
+            {% else %}Update{% endif %}</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

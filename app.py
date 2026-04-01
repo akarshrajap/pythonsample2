@@ -43,21 +43,16 @@ def index():
     return render_template('index.html', books=books)
 
 @app.route("/books/<int:book_id>")
-def  fetch_book(book_id):
+def fetch_book(book_id):
     db = get_db()
     book = db.execute('SELECT * FROM books WHERE id = ?', (book_id,)).fetchone()
     
     if book is None:
         abort(404)
     
-    return {
-        'id': book['id'],
-        'title': book['title'],
-        'author': book['author']
-    }
+    return render_template('book_detail.html', book=book)
 
 @app.route("/books/new", methods=['GET', 'POST'])
-
 def create_book():
     if request.method == 'POST':
         title = request.form.get("title", "").strip()
@@ -76,16 +71,13 @@ def create_book():
             "book_form.html",
             mode="create",
             book={"title": title, "author": author},
-            
+            error="Both title and author are required."
         )
     
     return render_template(
         "book_form.html",
         mode="create",
         book={"title": "", "author": ""},
-        
-        
-
         error=None
     )
 
